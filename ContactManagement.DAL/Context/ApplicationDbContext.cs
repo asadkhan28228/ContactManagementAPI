@@ -13,5 +13,7 @@ namespace ContactManagement.DAL.Context
         }
 
         public DbSet<Contact> Contacts { get; set; }
+
+        public DbSet<User> Users { get; set; }
     }
 }
