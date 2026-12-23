@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ContactManagement.BLL/ContactManagement.BLL.csproj" />
+  <Project Path="ContactManagement.DAL/ContactManagement.DAL.csproj" />
+  <Project Path="ContactManagementAPI/ContactManagement.PL.csproj" />
+</Solution>
