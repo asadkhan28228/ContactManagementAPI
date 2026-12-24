@@ -12,5 +12,12 @@ namespace ContactManagement.DAL.Entities
         public string PasswordHash { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        // Password Reset OTP
+        public string? PasswordResetOtpHash { get; set; }
+
+        public DateTime? PasswordResetOtpExpiry { get; set; }
+
+        public int PasswordResetAttempts { get; set; } = 0;
     }
 }

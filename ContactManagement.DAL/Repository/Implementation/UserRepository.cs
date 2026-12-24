@@ -1,4 +1,5 @@
-﻿using ContactManagement.DAL.Context;
+﻿
+using ContactManagement.DAL.Context;
 using ContactManagement.DAL.Entities;
 using ContactManagement.DAL.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,13 @@ namespace ContactManagement.DAL.Repositories
         public async Task AddAsync(User user)
         {
             await _context.Users.AddAsync(user);
+            await _context.SaveChangesAsync();
+        }
+
+        // Update User
+        public async Task UpdateAsync(User user)
+        {
+            _context.Users.Update(user);
             await _context.SaveChangesAsync();
         }
     }

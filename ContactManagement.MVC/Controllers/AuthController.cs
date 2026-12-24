@@ -54,7 +54,8 @@ namespace ContactManagement.MVC.Controllers
                     return View(model);
                 }
 
-                TempData["Success"] = "Registration successful. Please login.";
+                TempData["Success"] =
+                    "Registration successful. Please login.";
 
                 return RedirectToAction("Login");
             }
@@ -84,7 +85,9 @@ namespace ContactManagement.MVC.Controllers
                     ApiResponseViewModel<AuthResponseViewModel>
                 >("api/Auth/login", model);
 
-                if (response == null || !response.Success || response.Data == null)
+                if (response == null ||
+                    !response.Success ||
+                    response.Data == null)
                 {
                     ModelState.AddModelError(
                         "",
@@ -110,6 +113,118 @@ namespace ContactManagement.MVC.Controllers
                 );
 
                 return RedirectToAction("Index", "Home");
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Unable to connect to the API."
+                );
+
+                return View(model);
+            }
+        }
+
+        // GET: Forgot Password
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        // POST: Forgot Password
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(
+            ForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            try
+            {
+                var response = await _apiService.PostAsync<
+                    ForgotPasswordViewModel,
+                    ApiResponseViewModel<object>
+                >("api/Auth/forgot-password", model);
+
+                if (response == null || !response.Success)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        response?.Message ?? "Unable to process request."
+                    );
+
+                    return View(model);
+                }
+
+                TempData["ResetEmail"] = model.Email;
+
+                TempData["Success"] = response.Message;
+
+                return RedirectToAction("ResetPassword");
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Unable to connect to the API."
+                );
+
+                return View(model);
+            }
+        }
+
+        // GET: Reset Password
+        [HttpGet]
+        public IActionResult ResetPassword()
+        {
+            var email = TempData.Peek("ResetEmail")?.ToString();
+
+            if (string.IsNullOrEmpty(email))
+                return RedirectToAction("ForgotPassword");
+
+            return View(new ResetPasswordViewModel
+            {
+                Email = email
+            });
+        }
+
+        // POST: Reset Password
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(
+            ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            try
+            {
+                var response = await _apiService.PostAsync<
+                    object,
+                    ApiResponseViewModel<object>
+                >("api/Auth/reset-password", new
+                {
+                    model.Email,
+                    model.Otp,
+                    model.NewPassword
+                });
+
+                if (response == null || !response.Success)
+                {
+                    ModelState.AddModelError(
+                        "",
+                        response?.Message ?? "Password reset failed."
+                    );
+
+                    return View(model);
+                }
+
+                TempData["Success"] =
+                    "Password reset successfully. Please login.";
+
+                return RedirectToAction("Login");
             }
             catch (HttpRequestException)
             {

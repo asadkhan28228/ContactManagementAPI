@@ -19,7 +19,8 @@ namespace ContactManagement.MVC.Services
 
         private HttpClient CreateClient()
         {
-            var client = _httpClientFactory.CreateClient("ContactManagementAPI");
+            var client = _httpClientFactory.CreateClient(
+                "ContactManagementAPI");
 
             var token = _httpContextAccessor.HttpContext?
                 .Session.GetString("JWToken");
@@ -35,27 +36,34 @@ namespace ContactManagement.MVC.Services
         public async Task<T?> GetAsync<T>(string endpoint)
         {
             var client = CreateClient();
+
             return await client.GetFromJsonAsync<T>(endpoint);
         }
 
         public async Task<TResponse?> PostAsync<TRequest, TResponse>(
-            string endpoint, TRequest data)
+            string endpoint,
+            TRequest data)
         {
             var client = CreateClient();
 
-            var response = await client.PostAsJsonAsync(endpoint, data);
+            var response = await client.PostAsJsonAsync(
+                endpoint, data);
 
-            return await response.Content.ReadFromJsonAsync<TResponse>();
+            return await response.Content
+                .ReadFromJsonAsync<TResponse>();
         }
 
         public async Task<TResponse?> PutAsync<TRequest, TResponse>(
-            string endpoint, TRequest data)
+            string endpoint,
+            TRequest data)
         {
             var client = CreateClient();
 
-            var response = await client.PutAsJsonAsync(endpoint, data);
+            var response = await client.PutAsJsonAsync(
+                endpoint, data);
 
-            return await response.Content.ReadFromJsonAsync<TResponse>();
+            return await response.Content
+                .ReadFromJsonAsync<TResponse>();
         }
 
         public async Task<bool> DeleteAsync(string endpoint)

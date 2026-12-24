@@ -60,5 +60,48 @@ namespace ContactManagement.API.Controllers
                 );
             }
         }
+
+        // Forgot Password
+        [HttpPost("forgot-password")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ForgotPassword(
+            [FromBody] ForgotPasswordDto dto)
+        {
+            await _authService.ForgotPasswordAsync(dto);
+
+            return Ok(
+                ApiResponse<object>.SuccessResponse(
+                    null,
+                    "If the email is registered, a password reset OTP has been sent."
+                )
+            );
+        }
+
+        // Reset Password
+        [HttpPost("reset-password")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResetPassword(
+            [FromBody] ResetPasswordDto dto)
+        {
+            try
+            {
+                await _authService.ResetPasswordAsync(dto);
+
+                return Ok(
+                    ApiResponse<object>.SuccessResponse(
+                        null,
+                        "Password reset successfully."
+                    )
+                );
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(
+                    ApiResponse<object>.FailureResponse(
+                        ex.Message
+                    )
+                );
+            }
+        }
     }
 }

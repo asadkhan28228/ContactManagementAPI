@@ -1,4 +1,5 @@
-﻿using ContactManagement.DAL.Entities;
+﻿
+using ContactManagement.DAL.Entities;
 
 namespace ContactManagement.DAL.Interfaces
 {
@@ -7,5 +8,8 @@ namespace ContactManagement.DAL.Interfaces
         Task<User?> GetByEmailAsync(string email);
 
         Task AddAsync(User user);
+
+        // Forgot Password
+        Task UpdateAsync(User user);
     }
 }

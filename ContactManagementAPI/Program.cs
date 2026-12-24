@@ -1,3 +1,4 @@
+
 using ContactManagement.API.Middleware;
 using ContactManagement.API.Models;
 using ContactManagement.BLL.Interfaces;
@@ -6,6 +7,7 @@ using ContactManagement.BLL.Validators;
 using ContactManagement.DAL.Context;
 using ContactManagement.DAL.Interfaces;
 using ContactManagement.DAL.Repositories;
+using ContactManagementAPI.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -91,6 +93,9 @@ builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+
+// Dependency Injection - Email
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 var app = builder.Build();
 
