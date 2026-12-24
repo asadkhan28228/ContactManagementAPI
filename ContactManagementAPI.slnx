@@ -1,5 +1,10 @@
 <Solution>
-  <Project Path="ContactManagement.BLL/ContactManagement.BLL.csproj" />
-  <Project Path="ContactManagement.DAL/ContactManagement.DAL.csproj" />
-  <Project Path="ContactManagementAPI/ContactManagement.PL.csproj" />
+  <Folder Name="/Backend/">
+    <Project Path="ContactManagement.BLL/ContactManagement.BLL.csproj" />
+    <Project Path="ContactManagement.DAL/ContactManagement.DAL.csproj" />
+    <Project Path="ContactManagementAPI/ContactManagement.PL.csproj" />
+  </Folder>
+  <Folder Name="/Frontend/">
+    <Project Path="ContactManagement.MVC/ContactManagement.MVC.csproj" />
+  </Folder>
 </Solution>

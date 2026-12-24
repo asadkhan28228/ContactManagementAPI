@@ -1,4 +1,3 @@
-
 using ContactManagement.API.Middleware;
 using ContactManagement.API.Models;
 using ContactManagement.BLL.Interfaces;
